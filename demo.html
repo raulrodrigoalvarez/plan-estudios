@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Demo · Plan de estudios</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;color:#ececf0;font:14px system-ui,sans-serif;background:radial-gradient(circle at 30% 20%,#1d1b14,#09090b 70%)}
+#bar{position:fixed;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5;opacity:.2;transition:opacity .2s}
+#bar:hover{opacity:1}
+#bar button{background:#16161b;color:#ececf0;border:1px solid #d4af3766;border-radius:10px;padding:6px 12px;cursor:pointer;font:inherit}
+#stage{position:absolute;left:50%;top:50%;width:1700px;height:900px;display:flex;gap:64px;align-items:center;justify-content:center;transform-origin:center}
+figure{margin:0;text-align:center}
+figcaption{margin-top:14px;color:#8d8d99;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.pc{width:1180px;height:800px;border:1px solid #d4af3766;border-radius:16px;overflow:hidden;background:#0e0e11;box-shadow:0 30px 80px #000a}
+.top{height:38px;background:#16161b;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #d4af3744}
+.top i{width:11px;height:11px;border-radius:50%;background:#3a3a44}
+.top span{margin-left:14px;flex:0 1 520px;background:#0e0e11;border-radius:8px;padding:4px 12px;color:#8d8d99;font-size:12px;text-align:left}
+.pc iframe{width:1180px;height:760px;border:0;display:block}
+.phone{position:relative;width:420px;height:860px;border-radius:64px;background:#17171c;border:2px solid #d4af3766;box-shadow:0 30px 80px #000a;padding:14px;box-sizing:border-box}
+.phone iframe{width:392px;height:832px;border:0;border-radius:48px;background:#0e0e11;display:block}
+.phone:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:26px;border-radius:14px;background:#000;z-index:2}
+</style>
+</head>
+<body>
+<div id="bar">
+  <button id="b1">Sincronizar ahora</button>
+  <button id="b2">Recargar</button>
+  <button id="b3">Pantalla completa</button>
+</div>
+<div id="stage">
+  <figure>
+    <div class="pc"><div class="top"><i></i><i></i><i></i><span>raulrodrigoalvarez.github.io/plan-estudios</span></div><iframe src="./" title="Ordenador"></iframe></div>
+    <figcaption>Ordenador</figcaption>
+  </figure>
+  <figure>
+    <div class="phone"><iframe src="./" title="Móvil"></iframe></div>
+    <figcaption>Móvil</figcaption>
+  </figure>
+</div>
+<script>
+const st=document.getElementById('stage'),fr=[...document.querySelectorAll('iframe')];
+function fit(){const s=Math.min(innerWidth/1700,innerHeight/900);st.style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+const sync=()=>fr.forEach(f=>{try{f.contentWindow.eval('pull()')}catch(e){}});
+setInterval(sync,5000);
+b1.onclick=sync;
+b2.onclick=()=>fr.forEach(f=>f.contentWindow.location.reload());
+b3.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+</script>
+</body>
+</html>
